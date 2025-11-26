@@ -255,7 +255,7 @@ impl FactorionCandidate {
         };
 
         // Base case: free_digits <= 2, try all single digits
-        if self.free_digits <= 2 {
+        if self.free_digits <= PIVOT_FREE_DIGITS {
             for d in 0..10_u32.pow(self.free_digits as u32) {
                 let digits = get_digits(d);
                 if self.is_factorion(&digits, additional_target) {
@@ -263,6 +263,7 @@ impl FactorionCandidate {
                     factorion.push(get_digits(self.basis));
                     factorion.push(get_digits(self.basis + 1));
                     factorions.push(factorion);
+                    println!("Found factorion");
                 }
             }
             return factorions;
@@ -295,6 +296,8 @@ impl FactorionCandidate {
         factorions
     }
 }
+
+const PIVOT_FREE_DIGITS: u32 = 2;
 
 // A Block Factorion is a number whose Digits can be arranged into blocks.
 // The sum of the factorials of those blocks are equal to the original number.
@@ -331,10 +334,11 @@ fn main() {
     // If there is an infinite number of Levit Block Factorions, we would prove that there is an infinite number of Block Factorions.
     // I conjecture that there is an infinite number of Levit Block Factorions.
 
-    let candidate = FactorionCandidate::with_basis(30);
-    let factorions = candidate.find_factorions(0);
-    println!("The factorions for 3000 are: {:?}", factorions);
-
+    for n in 6..3000 {
+        let candidate = FactorionCandidate::with_basis(n);
+        let factorions = candidate.find_factorions(0);
+        println!("The factorions for {} are: {:?}", n, factorions);
+    }
 }
 
 mod tests {
